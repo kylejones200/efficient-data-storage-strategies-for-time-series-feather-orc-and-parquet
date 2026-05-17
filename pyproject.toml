@@ -1,0 +1,20 @@
+[project]
+name = "efficient-data-storage-strategies-for-time-series-feather-orc-and-parquet"
+version = "0.1.0"
+description = "Companion code for Medium article: efficient data storage strategies for time series feather orc and parquet"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "pandas>=2.3.3",
+    "pyarrow>=18.0.0",
+]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
