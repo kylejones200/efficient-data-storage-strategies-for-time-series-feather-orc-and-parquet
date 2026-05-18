@@ -1,6 +1,5 @@
 # Description: Short example for Efficient Data Storage Strategies for Time Series Feather ORC and Parquet.
 
-
 import logging
 import os
 import time
@@ -15,7 +14,6 @@ logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
 )
-
 
 # Define file names
 file_formats = {
@@ -44,7 +42,6 @@ def measure_load_time(file_format, load_func):
     return size, end_time - start_time
 
 
-
 def main():
     # Load functions for each format
     load_functions = {
@@ -53,7 +50,6 @@ def main():
         "Feather": lambda: pd.read_feather(file_formats["Feather"]),
         "ORC": lambda: orc.read_table(file_formats["ORC"]).to_pandas(),
     }
-
     # Measure load times and sizes
     results = []
     for fmt, func in load_functions.items():
@@ -63,7 +59,6 @@ def main():
     # Convert results to DataFrame and display
     results_df = pd.DataFrame(results)
     logger.info(results_df)
-
     #     Format  Size (MB)  Load Time (s)
     # 0      CSV  41.373181       0.395387
     # 1  Parquet  18.819997       0.160249
